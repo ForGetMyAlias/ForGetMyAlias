@@ -26,7 +26,8 @@ runs:
       run: |
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git add -A assets README.md .profile
+        git restore --worktree -- README.md assets/midnight
+        git add -A assets .profile
         git diff --cached --quiet || (git commit -m "$MESSAGE" && git push)
       env:
         MESSAGE: ${{ inputs.commit-message }}
